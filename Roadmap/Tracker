@@ -6,7 +6,7 @@ A module-based roadmap covering core networking, wireless protocols, cellular ar
 ## Module 01: Core Protocols, Addressing & Carrier NAT
 
 ### Checklist
-- [x] **OSI & TCP/IP Models:** Encapsulation, ports, TCP 3-way handshake, and UDP traffic in mobile apps
+- [ ] **OSI & TCP/IP Models:** Encapsulation, ports, TCP 3-way handshake, and UDP traffic in mobile apps
 - [ ] **IPv4 vs. IPv6 in Mobile Networks:** Dual-stack carrier setups and IPv6 prefix allocation
 - [ ] **Carrier-Grade NAT (CGNAT):** Shared public IPv4 addresses, port translation, and subpoena requirements (`IP:Port` + timestamp)
 - [ ] **DHCP & ARP:** Local IP assignment, lease logs, and router ARP tables
