@@ -1,113 +1,109 @@
-# 📡 Networking for Mobile Forensics — Syllabus & Progress Tracker
+# Networking for Mobile Forensics
 
-A module-based roadmap covering core networking, wireless protocols, cellular architecture, traffic interception, and malware network analysis for mobile digital forensics.
+## Module 1: Core Networking
+- [ ] OSI model (7 layers)
+- [ ] TCP/IP model and how it maps to OSI
+- [ ] IPv4 and IPv6
+- [ ] Public vs private IP
+- [ ] Subnetting basics
+- [ ] NAT and CGNAT (important: many mobile users share one public IP)
+- [ ] MAC address
+- [ ] ARP
+- [ ] TCP vs UDP
+- [ ] Three-way handshake
+- [ ] Ports and common services
+- [ ] DNS (record types, resolution process)
+- [ ] DHCP (lease logs)
+- [ ] HTTP and HTTPS
+- [ ] TLS/SSL handshake and certificates
+- [ ] **Checkpoint:** Explain what happens from typing a URL on a phone to the page loading
 
+## Module 2: Wi-Fi and Bluetooth
+- [ ] Wi-Fi standards (802.11 a/b/g/n/ac/ax)
+- [ ] SSID and BSSID
+- [ ] WPA2 and WPA3
+- [ ] Probe requests and saved networks
+- [ ] MAC randomization
+- [ ] Hotspot and tethering
+- [ ] Wi-Fi Direct
+- [ ] Bluetooth Classic vs BLE
+- [ ] Pairing and bonding
+- [ ] Bluetooth device history
+- [ ] NFC basics
+- [ ] **Checkpoint:** Explain what Wi-Fi and Bluetooth traces a phone keeps about places and devices it connected to
 
-## Module 01: Core Protocols, Addressing & Carrier NAT
+## Module 3: Cellular Networks
+- [ ] 2G, 3G, 4G (LTE), 5G architecture
+- [ ] Cell towers, sectors, LAC/TAC, Cell ID
+- [ ] SIM, eSIM
+- [ ] IMEI, IMSI, ICCID, MSISDN
+- [ ] Handover and roaming
+- [ ] SMS, MMS and USSD
+- [ ] VoLTE
+- [ ] CDR (Call Detail Records)
+- [ ] IPDR (Internet Protocol Detail Records)
+- [ ] Cell site analysis and tower dump
+- [ ] **Checkpoint:** Read a sample CDR and describe what it reveals
 
-### Checklist
-- [ ] **OSI & TCP/IP Models:** Encapsulation, ports, TCP 3-way handshake, and UDP traffic in mobile apps
-- [ ] **IPv4 vs. IPv6 in Mobile Networks:** Dual-stack carrier setups and IPv6 prefix allocation
-- [ ] **Carrier-Grade NAT (CGNAT):** Shared public IPv4 addresses, port translation, and subpoena requirements (`IP:Port` + timestamp)
-- [ ] **DHCP & ARP:** Local IP assignment, lease logs, and router ARP tables
-- [ ] **DNS Forensics:** DNS resolution, on-device caching, DNS over HTTPS (DoH), and DNS over TLS (DoT)
+## Module 4: Traffic Analysis
+- [ ] Install Wireshark
+- [ ] Capture filters vs display filters
+- [ ] Analyse DNS traffic
+- [ ] Analyse HTTP traffic
+- [ ] Analyse TLS handshake
+- [ ] Follow TCP streams
+- [ ] Export objects from a capture
+- [ ] tcpdump basics
+- [ ] Read and analyse PCAP files
+- [ ] Capture traffic from an Android emulator or phone
+- [ ] **Checkpoint:** Find a suspicious connection in a sample PCAP
 
-### Key Artifacts
-- `adb shell dumpsys connectivity` & `adb shell dumpsys netstats`
-- Local router DHCP lease logs & ARP cache tables
+## Module 5: App and Cloud Communication
+- [ ] How messaging apps communicate (WhatsApp, Telegram, Signal)
+- [ ] End-to-end encryption concept
+- [ ] Push notifications (FCM and APNs)
+- [ ] VoIP and calling apps
+- [ ] REST APIs and JSON basics
+- [ ] Certificate pinning
+- [ ] Intercept app traffic with Burp Suite
+- [ ] Intercept app traffic with mitmproxy
+- [ ] Cloud backups (iCloud, Google)
+- [ ] Email protocols: SMTP, IMAP, POP3
+- [ ] Email header analysis
+- [ ] **Checkpoint:** Capture one app's traffic and identify which servers it talks to
 
-### Labs
-- [ ] **Lab 1.1:** Dump active network interfaces (`wlan0`, `rmnet_data0`) and IPv4/IPv6 routes from an Android device
-- [ ] **Lab 1.2:** Capture local DNS traffic from a mobile device and map all contacted domains during idle and active states
+## Module 6: Network Evidence and Logs
+- [ ] Router and firewall logs
+- [ ] ISP logs and IPDR in investigations
+- [ ] Proxy and server logs
+- [ ] Timestamps, time zones and UTC conversion
+- [ ] NTP and time accuracy
+- [ ] Hashing a PCAP and preserving it
+- [ ] Chain of custody for network evidence
+- [ ] Documenting findings in a report
+- [ ] **Checkpoint:** Correlate a log timestamp with a device artifact timeline
 
----
-
-## Module 02: Wireless & Short-Range Forensics (Wi-Fi, BLE, NFC)
-
-### Checklist
-- [ ] **802.11 Wi-Fi Internals:** SSID, BSSID, RSSI, frequency bands (2.4/5/6 GHz), and WPA2/WPA3 handshakes
-- [ ] **MAC Address Randomization:** Hardware MAC vs. per-network randomized MACs (Android 10+ / iOS 14+)
-- [ ] **Probe Requests & Preferred Network Lists (PNL):** Active scanning footprints and BSSID geolocation via WiGLE
-- [ ] **Bluetooth & BLE:** Classic pairing vs. BLE advertising packets, UUIDs, and tracker beacons (AirTags, SmartTags)
-- [ ] **NFC & Hotspot Tethering:** Peer-to-peer NFC logs and tethered client connection records
-
-### Key Artifacts
-- **Android Wi-Fi:** `/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml`
-- **iOS Wi-Fi:** `/private/var/preferences/SystemConfiguration/com.apple.wifi.plist`
-- **Android Bluetooth:** `/data/misc/bluedroid/bt_config.conf`
-- **iOS Bluetooth:** `com.apple.MobileBluetooth.ledevices.paired.db`
-
-### Labs
-- [ ] **Lab 2.1:** Parse `WifiConfigStore.xml` or `com.apple.wifi.plist` to extract saved SSIDs, BSSIDs, and timestamps
-- [ ] **Lab 2.2:** Geolocate extracted BSSIDs using WiGLE.net and map movement history
-- [ ] **Lab 2.3:** Extract paired Bluetooth device MAC addresses and names from a test device
-
----
-
-## Module 03: Cellular Telecom, SIM & CDR/CSLI Analysis
-
-### Checklist
-- [ ] **Mobile Identifiers:** IMEI/MEID (TAC + serial + Luhn check), IMSI (MCC + MNC + MSIN), ICCID, and MSISDN
-- [ ] **Cellular Architecture (2G / 3G / 4G LTE / 5G NR):** eNodeB/gNodeB, EPC, 5GC, and SIM authentication (`Ki`)
-- [ ] **Cell Tower Handovers & Registration:** Tracking Area Updates (TAU), LAC/TAC, and Cell IDs (CID/ECI/NCI)
-- [ ] **CDRs & CSLI:** Call Detail Records, Cell Site Location Information, sector azimuths, and Timing Advance (TA)
-- [ ] **IMSI Catchers (Stingrays):** Rogue base stations and 2G protocol downgrade attacks
-
-### Key Artifacts
-- SIM Elementary Files: `EF_ICCID`, `EF_IMSI`, `EF_LOCI`, `EF_SMS`
-- **Android:** `/data/user_de/0/com.android.providers.telephony/databases/telephony.db`
-- **iOS:** `/private/var/wireless/Library/Databases/CellularUsage.db`
-
-### Labs
-- [ ] **Lab 3.1:** Manually decode an IMSI and IMEI (extract MCC, MNC, TAC, and verify the Luhn checksum)
-- [ ] **Lab 3.2:** Map sample Call Detail Records (CDRs) using OpenCelliD and plot sector azimuths on a map
-
----
-
-## Module 04: Mobile Packet Capture & Traffic Interception
-
-### Checklist
-- [ ] **Packet Capture Methods:** Local VPN-based capture (no-root), `tcpdump` (root/jailbreak), and Wi-Fi hotspot sniffing
-- [ ] **TLS/SSL Handshake & SNI:** Inspecting Client Hello packets, TLS versions, and Server Name Indication (SNI)
-- [ ] **Man-in-the-Middle (MitM) Proxying:** Installing custom Root CA certificates on Android/iOS to decrypt HTTPS traffic
-- [ ] **Certificate Pinning:** Detecting pinning implementations and handshake failure alerts
-
-### Labs
-- [ ] **Lab 4.1:** Capture mobile traffic via PCAPdroid and filter DNS, HTTP, and TLS SNI fields in Wireshark
-- [ ] **Lab 4.2:** Route mobile traffic through `mitmproxy` or Burp Suite to inspect decrypted REST API requests
-- [ ] **Lab 4.3:** Capture and analyze a TLS certificate pinning failure (`TLS Alert: Certificate Unknown`) in Wireshark
-
----
-
-## Module 05: Encryption, VPNs, Cloud Sync & Push Protocols
-
-### Checklist
-- [ ] **E2EE Metadata Analysis:** Connection timestamps, peer IPs, packet sizes, and heartbeat intervals in encrypted messengers
-- [ ] **VPN Forensics:** OpenVPN, WireGuard, IPSec tunnels, `tun0` interfaces, and IP/DNS/WebRTC leak detection
-- [ ] **Push Notification Architecture:** Apple APNs and Google FCM persistent connections and wake-up logs
-- [ ] **Cloud Sync & OAuth Tokens:** Background backup intervals and local authentication token storage
-
-### Key Artifacts
-- **Android:** `adb shell dumpsys netstats` (per-UID data usage) & `accounts.db`
-- **iOS:** `DataUsage.sqlite` (per-bundle ID cellular/Wi-Fi byte counters)
-
-### Labs
-- [ ] **Lab 5.1:** Enable a VPN on a test phone and document `tun0` interface and routing table changes
-- [ ] **Lab 5.2:** Correlate per-app network data spikes (`DataUsage.sqlite` / `dumpsys netstats`) with app activity timestamps
-
----
-
-## Module 06: Mobile Malware Network Analysis (C2 & Exfiltration)
-
-### Checklist
-- [ ] **Command-and-Control (C2) Beaconing:** Periodic check-ins, HTTP POST exfiltration, and hardcoded C2 servers
-- [ ] **DNS Tunneling & DGA:** Domain Generation Algorithms and covert data exfiltration via DNS queries
-- [ ] **Stalkerware & Spyware Signatures:** Analyzing outbound uploads of SMS, call logs, GPS, and audio streams
-
-### Labs
-- [ ] **Lab 6.1:** Analyze a mobile malware `.pcap` sample in Wireshark and document C2 IPs, ports, and exfiltrated payloads
-- [ ] **Lab 6.2:** Write a Python script (`scapy` or `pyshark`) to extract all unique destination IPs and DNS queries from a `.pcap`
+## Module 7: Threats and Anonymity
+- [ ] VPN: how it works and what traces remain
+- [ ] Proxy and Tor basics
+- [ ] DNS over HTTPS (DoH)
+- [ ] Phishing and smishing
+- [ ] Man-in-the-middle attacks
+- [ ] Rogue access points and evil twin
+- [ ] SIM swapping
+- [ ] SS7 and IMSI catcher concepts
+- [ ] Stalkerware and spyware network behaviour
+- [ ] **Checkpoint:** Explain how VPN or Tor use changes what an investigator can recover
 
 ---
 
+## Practice and Resources
+- [ ] Professor Messer (Network+ videos)
+- [ ] Wireshark official tutorials
+- [ ] TryHackMe: network fundamentals and Wireshark rooms
+- [ ] CyberDefenders network forensics labs
+- [ ] malware-traffic-analysis.net sample PCAPs
+- [ ] Wireshark sample captures (wiki.wireshark.org)
 
+## Notes
+_Write what you learned, problems you faced and links here._
