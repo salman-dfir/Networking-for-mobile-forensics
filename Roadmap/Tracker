@@ -1,7 +1,7 @@
 # Networking for Mobile Forensics
 
 ## Module 1: Core Networking
-- [ ] OSI model (7 layers)
+- [x] OSI model (7 layers)
 - [ ] TCP/IP model and how it maps to OSI
 - [ ] IPv4 and IPv6
 - [ ] Public vs private IP
